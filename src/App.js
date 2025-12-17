@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import VideoBackground from "./components/VideoBackground";
 
-function App() {
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Schedule from "./pages/Schedule";
+import Rules from "./pages/Rules";
+import Contact from "./pages/Contact";
+import EventCategory from "./pages/EventCategory";
+import EventDetails from "./pages/EventDetails";
+import EventRegister from "./pages/EventRegister";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <VideoBackground />
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/events/:type" element={<EventCategory />} />
+        <Route path="/schedule" element={<Schedule />} />
+        <Route path="/rules" element={<Rules />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/event/:eventSlug" element={<EventDetails />} />
+        <Route path="/register/:eventSlug" element={<EventRegister />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
