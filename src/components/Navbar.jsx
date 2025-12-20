@@ -1,36 +1,46 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 export default function Navbar() {
-  return (
-    <nav className="navbar navbar-expand-lg navbar-dark fixed-top bg-transparent px-4">
-      <Link className="navbar-brand fw-bold" to="/">ANANTARA 2026</Link>
+  const [isOpen, setIsOpen] = useState(false);
 
-      <button className="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+  const closeMenu = () => setIsOpen(false);
+
+  return (
+    <nav className="navbar navbar-expand-lg fixed-top anantara-navbar px-4">
+      {/* Brand */}
+      <Link className="navbar-brand fw-bold text-uppercase" to="/" onClick={closeMenu}>
+        ANANTARA 2026
+      </Link>
+
+      {/* Toggler */}
+      <button
+        className="navbar-toggler"
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+      >
         <span className="navbar-toggler-icon"></span>
       </button>
 
-      <div className="collapse navbar-collapse" id="nav">
-        <ul className="navbar-nav ms-auto">
+      {/* Menu */}
+      <div className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}>
+        <ul className="navbar-nav ms-auto text-center text-lg-start">
 
-          <li className="nav-item">
-            <Link className="nav-link" to="/">Home</Link>
-          </li>
-
-          <li className="nav-item dropdown">
-            <span className="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-              Events
-            </span>
-            <ul className="dropdown-menu">
-              <li><Link className="dropdown-item" to="/events/onstage">On Stage</Link></li>
-              <li><Link className="dropdown-item" to="/events/offstage">Off Stage</Link></li>
-              <li><Link className="dropdown-item" to="/events/pre">Pre Events</Link></li>
-            </ul>
-          </li>
-
-          <li className="nav-item"><Link className="nav-link" to="/schedule">Schedule</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/about">About</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/rules">Rules</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/contact">Contact</Link></li>
+          {[
+            ["Home", "/"],
+            ["Events", "/events"],
+            ["Schedule", "/schedule"],
+            ["About", "/about"],
+            ["Rules", "/rules"],
+            ["Contact", "/contact"],
+          ].map(([label, path]) => (
+            <li className="nav-item" key={label}>
+              <Link className="nav-link" to={path} onClick={closeMenu}>
+                {label}
+              </Link>
+            </li>
+          ))}
 
         </ul>
       </div>

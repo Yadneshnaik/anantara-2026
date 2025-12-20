@@ -1,86 +1,160 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 
 export default function EventDetails() {
   const { eventSlug } = useParams();
+  const navigate = useNavigate();
 
   const eventRules = {
+    /* ===== ON STAGE ===== */
     "indus-opinion-clash": {
       title: "Indus Opinion Clash – Debate",
       rules: [
         "2 participants per team",
-        "Total time: 10 minutes",
-        "No electronic devices allowed",
-        "No vulgarity or personal attacks",
-        "Judging based on clarity, logic, and oratory"
+        "10 minutes total time",
+        "No electronic devices",
+        "Judging on logic & clarity"
       ]
     },
 
     "shark-tank": {
       title: "Shark Tank",
       rules: [
-        "1–3 participants per team",
-        "Pitch duration: 20 minutes",
-        "Q&A: 5 minutes",
-        "Original ideas only",
-        "Judged on innovation, feasibility & presentation"
+        "1–3 participants",
+        "20 min pitch + 5 min Q&A",
+        "Original ideas only"
       ]
     },
 
     "mr-miss-indus": {
       title: "Mr & Miss Indus",
       rules: [
-        "1 Male + 1 Female per team",
-        "3 rounds across 2 days",
-        "No vulgarity in costume or performance",
-        "Only one winner crowned"
+        "1 Male + 1 Female",
+        "Multiple rounds",
+        "No vulgarity"
       ]
     },
 
     "battle-of-moves": {
       title: "Battle of Moves",
       rules: [
-        "1–2 minutes per dancer",
-        "No unsafe or vulgar dance moves",
-        "Judged on energy, originality & technique"
+        "1–2 minutes performance",
+        "Judged on energy & originality"
       ]
     },
 
     "rap-battle": {
       title: "Rap Battle",
       rules: [
-        "2–3 minutes per participant",
-        "Lyrics must be original",
-        "No abusive or hate speech",
-        "Judged on lyrics, flow & crowd engagement"
+        "2–3 minutes",
+        "Original lyrics only",
+        "No abusive language"
       ]
     },
 
     "indus-beat": {
-      title: "Indus Beat (Group Dance)",
+      title: "Indus Beat",
       rules: [
         "6–12 participants",
-        "6 minutes performance time",
-        "No vulgarity or risky elements",
-        "Theme must showcase Indus Civilization"
+        "6 minutes max",
+        "Theme: Indus Civilization"
       ]
     },
 
     "ancient-runway": {
       title: "Ancient Runway",
       rules: [
-        "10–12 participants including narrator",
-        "12 minutes total time",
-        "Theme: Rise, Revival & Royalty of Indus Era",
-        "No harmful props or vulgar acts"
+        "10–12 participants",
+        "12 minutes total",
+        "Historical theme only"
       ]
     },
 
     "anantara-got-talent": {
       title: "Anantara Got Talent",
       rules: [
-        "1 minute performance only",
-        "Any safe talent allowed",
-        "No vulgarity or unsafe props"
+        "1 minute performance",
+        "Any safe talent"
+      ]
+    },
+
+    /* ===== OFF STAGE ===== */
+    "entry-parade": {
+      title: "Entry Parade",
+      rules: [
+        "College-wise parade",
+        "Discipline mandatory"
+      ]
+    },
+
+    "tug-of-war": {
+      title: "Tug of War",
+      rules: [
+        "Team of 8",
+        "Best of 3 rounds"
+      ]
+    },
+
+    "third-degree": {
+      title: "Third Degree",
+      rules: [
+        "Team-based quiz",
+        "No external help"
+      ]
+    },
+
+    "control-cricket": {
+      title: "Control Cricket",
+      rules: [
+        "Limited overs",
+        "Fair play rules apply"
+      ]
+    },
+
+    "strong-man-woman": {
+      title: "Strong Man & Strong Woman",
+      rules: [
+        "Weight categories",
+        "Safety rules mandatory"
+      ]
+    },
+
+    "treasure-hunt": {
+      title: "Treasure Hunt",
+      rules: [
+        "Team of 3–5",
+        "Mobile phones not allowed"
+      ]
+    },
+
+    "surprise-event": {
+      title: "Surprise Event",
+      rules: [
+        "Rules announced on spot"
+      ]
+    },
+
+    /* ===== PRE EVENTS ===== */
+    "frames-forgotten-valley": {
+      title: "Frames of Forgotten Valley",
+      rules: [
+        "Photography contest",
+        "Original photos only"
+      ]
+    },
+
+    "banners-harappan": {
+      title: "Banners of Harappan",
+      rules: [
+        "Theme-based banner",
+        "Team or individual"
+      ]
+    },
+
+    "ice-breaking": {
+      title: "Ice Breaking Challenge",
+      rules: [
+        "Fun group activity",
+        "Participation mandatory"
       ]
     }
   };
@@ -88,15 +162,21 @@ export default function EventDetails() {
   const event = eventRules[eventSlug];
 
   if (!event) {
-    return (
-      <div className="container page-content text-center">
-        <h3>Event details coming soon</h3>
-      </div>
-    );
+    return <h4 className="text-center">Rules coming soon</h4>;
   }
 
   return (
-    <div className="container page-content">
+    <div className="container page-content mb-4">
+
+      {/* BACK BUTTON */}
+      <button
+        className="btn btn-outline-light btn-sm d-flex align-items-center px-3 py-1"
+        style={{ height: "34px" }}
+        onClick={() => navigate("/events")}
+      >
+        ← Back
+      </button>
+
       <h2 className="text-center mb-4">{event.title}</h2>
 
       <ul className="list-group list-group-flush">
@@ -109,6 +189,8 @@ export default function EventDetails() {
           </li>
         ))}
       </ul>
+      <Link
+        className="btn btn-outline-light btn-sm mt-3 w-100 py-2">Register</Link>
     </div>
   );
 }

@@ -11,3 +11,63 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* ==============================
+   BASE NAVBAR
+   ============================== */
+.anantara-navbar {
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+/* ==============================
+   DESKTOP (VIDEO BACKGROUND)
+   ============================== */
+@media (min-width: 992px) {
+  .anantara-navbar {
+    background: transparent;
+  }
+
+  .anantara-navbar .navbar-brand,
+  .anantara-navbar .nav-link {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .anantara-navbar .nav-link:hover {
+    color: #ffdd57;
+  }
+}
+
+/* ==============================
+   MOBILE VIEW
+   ============================== */
+@media (max-width: 991px) {
+  .anantara-navbar {
+    background: rgba(0, 0, 0, 0.95); /* solid over video */
+  }
+
+  .anantara-navbar .navbar-collapse {
+    background: rgba(0, 0, 0, 0.95);
+    padding: 12px 0;
+  }
+
+  .anantara-navbar .nav-link,
+  .anantara-navbar .navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.05rem;
+  }
+
+  .anantara-navbar .nav-link {
+    padding: 10px 0;
+  }
+
+  /* Hamburger visibility */
+  .anantara-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .anantara-navbar .navbar-toggler-icon {
+    filter: invert(1);
+  }
+}

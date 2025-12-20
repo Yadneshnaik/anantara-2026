@@ -10,6 +10,7 @@ import Contact from "./pages/Contact";
 import EventCategory from "./pages/EventCategory";
 import EventDetails from "./pages/EventDetails";
 import EventRegister from "./pages/EventRegister";
+import Events from './pages/Events';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/events" element={<Events />} />
         <Route path="/events/:type" element={<EventCategory />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/rules" element={<Rules />} />
